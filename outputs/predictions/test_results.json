@@ -1,0 +1,8 @@
+{
+  "test_iou": 0.32494688552358875,
+  "test_f1": 0.4846044441928034,
+  "test_precision": 0.37797169128189917,
+  "test_recall": 0.7095160691634469,
+  "num_test_samples": 180,
+  "avg_area_hectares": 32.2374
+}

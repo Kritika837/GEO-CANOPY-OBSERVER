@@ -1,0 +1,102 @@
+# ============================================================
+# Python & Bytecode
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# ============================================================
+# Credentials, Tokens & Environment Variables
+# ============================================================
+.env
+.env.*
+*.key
+*.pem
+kaggle.json
+access_token
+.kaggle/
+
+# ============================================================
+# Datasets & Generated Training Pairs (Large Files)
+# ============================================================
+data/raw/*
+!data/raw/.gitkeep
+
+data/pairs/*
+!data/pairs/t1/
+!data/pairs/t2/
+!data/pairs/masks/
+data/pairs/t1/*
+!data/pairs/t1/.gitkeep
+data/pairs/t2/*
+!data/pairs/t2/.gitkeep
+data/pairs/masks/*
+!data/pairs/masks/.gitkeep
+
+# ============================================================
+# Model Checkpoints, Logs & Bulk Prediction Images
+# (best_model.pth is ~355 MB, exceeding GitHub's 100 MB limit)
+# ============================================================
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+
+outputs/logs/*
+!outputs/logs/.gitkeep
+
+# Ignore per-sample prediction overlays; keep summary charts & test_results.json
+outputs/predictions/pair_*_prediction.png
+
+# ============================================================
+# Web App Runtime Uploads
+# ============================================================
+webapp/static/uploads/*
+!webapp/static/uploads/.gitkeep
+webapp/static/images/*
+!webapp/static/images/.gitkeep
+
+# ============================================================
+# OS & IDE Files
+# ============================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

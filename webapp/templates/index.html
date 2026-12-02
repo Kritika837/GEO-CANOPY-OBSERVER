@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CANOPY // Earth Observation & Forest Dynamics</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Minimalist Navigation Bar -->
+    <header class="site-header">
+        <a href="/" class="brand">
+            <div class="brand-symbol">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v10M8 12h8"/>
+                </svg>
+            </div>
+            <div class="brand-text-block">
+                <span class="brand-name">CANOPY</span>
+                <span class="brand-descriptor">Satellite Dynamics Lab</span>
+            </div>
+        </a>
+
+
+        <div class="header-actions">
+            <a href="/" class="nav-link active">Surveillance</a>
+            <a href="/about" class="nav-link">Methodology</a>
+            <button type="button" class="theme-toggle-btn" id="theme-toggle" title="Toggle Light / Dark Mode">
+                <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="app-wrapper">
+
+        <!-- Editorial Hero -->
+        <section class="hero-editorial">
+            <span class="editorial-tag">Multi-Temporal Remote Sensing</span>
+            <h1 class="hero-title">Visual Deforestation & <em>Canopy Loss</em> Monitoring</h1>
+            <p class="hero-lead">
+                A dual-temporal neural change detection system that pairs historical baseline feeds with contemporary surveillance to track logging roads, clearcutting, and land-use encroachment at pixel precision.
+            </p>
+        </section>
+
+        <!-- Horizontal Scenario Shelf -->
+        <section class="presets-container">
+            <div class="presets-label-bar">
+                <span class="presets-title">Observation Scenarios</span>
+                <span class="presets-hint">Select a calibrated Amazon Basin sequence or ingest custom feeds below</span>
+            </div>
+
+            <div class="presets-shelf">
+                <button type="button" class="preset-chip active" onclick="loadScenario(1)">
+                    <div class="preset-thumb-frame">
+                        <img class="preset-thumb" src="/static/samples/scenario_1_t2.jpg" alt="Rondônia">
+                    </div>
+                    <div class="preset-meta">
+                        <span class="preset-region">Rondônia Sector 7</span>
+                        <span class="preset-phenomenon">Clearcutting incursion</span>
+                        <span class="preset-tag">61.2% Loss</span>
+                    </div>
+                </button>
+
+                <button type="button" class="preset-chip" onclick="loadScenario(2)">
+                    <div class="preset-thumb-frame">
+                        <img class="preset-thumb" src="/static/samples/scenario_2_t2.jpg" alt="Pará">
+                    </div>
+                    <div class="preset-meta">
+                        <span class="preset-region">Pará River Basin</span>
+                        <span class="preset-phenomenon">Selective logging corridors</span>
+                        <span class="preset-tag">22.3% Loss</span>
+                    </div>
+                </button>
+
+                <button type="button" class="preset-chip" onclick="loadScenario(3)">
+                    <div class="preset-thumb-frame">
+                        <img class="preset-thumb" src="/static/samples/scenario_3_t2.jpg" alt="Mato Grosso">
+                    </div>
+                    <div class="preset-meta">
+                        <span class="preset-region">Mato Grosso Fringe</span>
+                        <span class="preset-phenomenon">Smallholder encroachment</span>
+                        <span class="preset-tag">13.6% Loss</span>
+                    </div>
+                </button>
+
+                <button type="button" class="preset-chip" onclick="loadScenario(4)">
+                    <div class="preset-thumb-frame">
+                        <img class="preset-thumb" src="/static/samples/scenario_4_t2.jpg" alt="Tapajós">
+                    </div>
+                    <div class="preset-meta">
+                        <span class="preset-region">Tapajós Corridor</span>
+                        <span class="preset-phenomenon">Arterial fragmentation</span>
+                        <span class="preset-tag">8.5% Loss</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Central Observation Deck (Hero Canvas) -->
+        <section class="observation-deck">
+            
+            <div class="deck-header-bar">
+                <div class="deck-breadcrumbs">
+                    <span>OBSERVATION CANVAS</span>
+                    <span class="deck-session-tag" id="session-tag">// SCN-01 RONDÔNIA</span>
+                </div>
+
+                <div class="deck-mode-tabs">
+                    <button type="button" class="mode-tab-btn active" data-mode="slider" onclick="switchMode('slider')">Swipe Slider</button>
+                    <button type="button" class="mode-tab-btn" data-mode="quad" onclick="switchMode('quad')">Quad View</button>
+                    <button type="button" class="mode-tab-btn" data-mode="heatmap" onclick="switchMode('heatmap')">Density Map</button>
+                    <button type="button" class="mode-tab-btn" data-mode="mask" onclick="switchMode('mask')">Isolated Mask</button>
+                </div>
+            </div>
+
+            <!-- Viewport Stage -->
+            <div class="canvas-stage">
+                
+                <!-- VIEW 1: Split Slider -->
+                <div class="stage-view active" id="view-slider">
+                    <div class="split-canvas" id="split-box">
+                        <div class="split-layer-base">
+                            <img id="img-baseline" src="/static/samples/scenario_1_t1.jpg" alt="Baseline Canopy">
+                        </div>
+                        <div class="split-layer-clipped" id="split-clipped">
+                            <img id="img-surveillance" src="/static/samples/scenario_1_t2.jpg" alt="Surveillance with loss">
+                        </div>
+                        <div class="split-divider-line" id="split-divider">
+                            <div class="split-handle-pill">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="split-label-pill left">BASELINE FEED (T1)</div>
+                        <div class="split-label-pill right">SURVEILLANCE & LOSS (T2)</div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: Quad View -->
+                <div class="stage-view" id="view-quad">
+                    <div class="quad-canvas-grid">
+                        <div class="quad-panel">
+                            <div class="quad-panel-header">
+                                <span>T1 // BASELINE CANOPY</span>
+                                <span>PRIMARY FOREST</span>
+                            </div>
+                            <div class="quad-frame">
+                                <img id="quad-t1" src="/static/samples/scenario_1_t1.jpg" alt="T1">
+                            </div>
+                        </div>
+                        <div class="quad-panel">
+                            <div class="quad-panel-header">
+                                <span>T2 // SURVEILLANCE FEED</span>
+                                <span>POST-DISTURBANCE</span>
+                            </div>
+                            <div class="quad-frame">
+                                <img id="quad-t2" src="/static/samples/scenario_1_t2.jpg" alt="T2">
+                            </div>
+                        </div>
+                        <div class="quad-panel">
+                            <div class="quad-panel-header">
+                                <span>AI LOSS OVERLAY & CONTOURS</span>
+                                <span>TERRACOTTA HIGHLIGHT</span>
+                            </div>
+                            <div class="quad-frame">
+                                <img id="quad-overlay" src="/static/samples/scenario_1_t2.jpg" alt="Overlay">
+                            </div>
+                        </div>
+                        <div class="quad-panel">
+                            <div class="quad-panel-header">
+                                <span>BINARY CANOPY LOSS MASK</span>
+                                <span>PIXEL CLASSIFICATION</span>
+                            </div>
+                            <div class="quad-frame">
+                                <img id="quad-mask" src="/static/samples/scenario_1_t1.jpg" alt="Mask">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: Heatmap -->
+                <div class="stage-view" id="view-heatmap">
+                    <div class="single-frame-container">
+                        <div class="single-frame-meta">
+                            <span>NEURAL CHANGE PROBABILITY DISTRIBUTION</span>
+                            <span>SCIENTIFIC MAGMA GRADIENT</span>
+                        </div>
+                        <div class="single-frame-box">
+                            <img id="img-heatmap" src="/static/samples/scenario_1_t2.jpg" alt="Heatmap">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 4: Isolated Mask -->
+                <div class="stage-view" id="view-mask">
+                    <div class="single-frame-container">
+                        <div class="single-frame-meta">
+                            <span>SEGMENTED CANOPY VOID GEOMETRY</span>
+                            <span>BINARY TARGET SPACE</span>
+                        </div>
+                        <div class="single-frame-box">
+                            <img id="img-mask" src="/static/samples/scenario_1_t1.jpg" alt="Isolated Mask">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Floating Inspector & Ingestion Bar -->
+            <form id="analysis-form" class="deck-footer-bar" enctype="multipart/form-data">
+                <div class="custom-feed-slots">
+                    <input type="file" id="file-t1" name="t1_image" accept="image/*" hidden>
+                    <input type="file" id="file-t2" name="t2_image" accept="image/*" hidden>
+
+                    <button type="button" class="feed-chip-btn" onclick="document.getElementById('file-t1').click()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span id="label-t1">Upload Baseline (T1)</span>
+                    </button>
+
+                    <button type="button" class="feed-chip-btn" onclick="document.getElementById('file-t2').click()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span id="label-t2">Upload Surveillance (T2)</span>
+                    </button>
+                </div>
+
+                <div class="threshold-control-group">
+                    <span>Threshold: <strong id="thresh-display">0.50</strong></span>
+                    <input type="range" id="thresh-input" name="threshold" min="0.10" max="0.90" step="0.05" value="0.50" class="threshold-slider-minimal">
+                </div>
+
+                <button type="submit" id="run-btn" class="execute-action-btn">
+                    <span id="btn-icon-play">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </span>
+                    <span id="btn-text-label">Analyze Satellite Feeds</span>
+                    <span id="btn-spinner" class="loader-spinner hidden"></span>
+                </button>
+            </form>
+
+        </section>
+
+        <!-- Environmental Accounting Dossier (KPIs) -->
+        <section class="editorial-dossier">
+            
+            <!-- Severity Notification Card -->
+            <div class="alert-callout-card">
+                <div>
+                    <span class="alert-badge-top critical" id="alert-badge">LEVEL 4 // CRITICAL</span>
+                    <h3 class="alert-heading" id="alert-heading">Critical Clearcutting Detected</h3>
+                    <p class="alert-summary" id="alert-desc">
+                        Extensive catastrophic canopy destruction. Rapid agricultural or logging frontier expansion detected.
+                    </p>
+                </div>
+
+                <div class="alert-actions">
+                    <a id="btn-download-mask" href="#" download="canopy_loss_mask.png" class="download-link-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Export Loss Mask (PNG)
+                    </a>
+                </div>
+            </div>
+
+            <!-- KPI Numbers Grid -->
+            <div class="kpi-editorial-grid">
+                
+                <div class="kpi-editorial-card">
+                    <span class="kpi-micro-tag">Canopy Disturbance</span>
+                    <div class="kpi-big-num loss" id="stat-loss-pct">61.15%</div>
+                    <p class="kpi-context">
+                        Residual healthy forest cover stands at <strong id="stat-retention">38.85%</strong>.
+                    </p>
+                </div>
+
+                <div class="kpi-editorial-card">
+                    <span class="kpi-micro-tag">Spatial Area Cleared</span>
+                    <div class="kpi-big-num" id="stat-area-ha">54.861 <span class="unit">ha</span></div>
+                    <p class="kpi-context">
+                        Equivalent to <strong id="stat-area-km">0.5486 km²</strong> of contiguous canopy void.
+                    </p>
+                </div>
+
+                <div class="kpi-editorial-card">
+                    <span class="kpi-micro-tag">Estimated Biomass CO₂</span>
+                    <div class="kpi-big-num" id="stat-carbon">7,955 <span class="unit">t</span></div>
+                    <p class="kpi-context">
+                        Equivalent to emissions from <strong id="stat-vehicles">1,729</strong> vehicles for one year.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- The Three Pillars of Engineering (Feature Exhibition) -->
+        <section class="exhibition-section">
+            <div class="exhibition-header">
+                <span class="exhibition-tag">Remote Sensing Engineering</span>
+                <h2 class="exhibition-title">Designed for Satellite Ground Truth</h2>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-num">01</div>
+                    <h3 class="pillar-title">Twin Siamese Encoders</h3>
+                    <p class="pillar-body">
+                        Unlike naive subtraction or channel concatenation, dual weight-sharing encoders extract deep spatial features from each feed independently, neutralizing seasonal sun angle discrepancies.
+                    </p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">02</div>
+                    <h3 class="pillar-title">Multi-Scale Disparity Bridges</h3>
+                    <p class="pillar-body">
+                        Absolute feature differences are captured at four distinct spatial scales (from 256px down to 32px), guaranteeing both narrow logging road detection and broad agricultural patch mapping.
+                    </p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">03</div>
+                    <h3 class="pillar-title">Metric Spatial Calibration</h3>
+                    <p class="pillar-body">
+                        Every pixel is calibrated to PlanetScope’s 3.7-meter native Ground Sample Distance (13.69 m² / px), translating segmented pixels directly into actionable hectares and biomass loss metrics.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Minimalist Footer -->
+    <footer class="site-footer">
+        <div class="footer-left">
+            <span>CANOPY // REMOTE SENSING OBSERVATORY</span>
+            <span class="footer-bullet">•</span>
+            <span>PYTORCH SIAMESE U-NET ENGINE</span>
+        </div>
+        <div class="footer-right">
+            <span>PLANET AMAZON CONSTELLATION FEED</span>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
