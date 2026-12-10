@@ -307,3 +307,61 @@ document.addEventListener("DOMContentLoaded", () => {
     // Trigger Initial Scenario 1 automatically
     loadScenario(1);
 });
+
+
+/* ==========================================================================
+   Mission-control interaction polish (non-invasive enhancements)
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+    // Give the active scenario a clear keyboard and screen-reader state.
+    document.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.setAttribute("aria-pressed", chip.classList.contains("active") ? "true" : "false");
+        chip.addEventListener("click", () => {
+            document.querySelectorAll(".preset-chip").forEach((item) => item.setAttribute("aria-pressed", "false"));
+            chip.setAttribute("aria-pressed", "true");
+        });
+    });
+
+    // Soft magnetic response on the primary analysis action.
+    const action = document.getElementById("run-btn");
+    if (action && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        action.addEventListener("pointermove", (event) => {
+            const rect = action.getBoundingClientRect();
+            const x = (event.clientX - rect.left - rect.width / 2) * 0.035;
+            const y = (event.clientY - rect.top - rect.height / 2) * 0.08;
+            action.style.setProperty("--pointer-x", `${x}px`);
+            action.style.setProperty("--pointer-y", `${y}px`);
+        });
+        action.addEventListener("pointerleave", () => {
+            action.style.removeProperty("--pointer-x");
+            action.style.removeProperty("--pointer-y");
+        });
+    }
+
+    // Add a gentle entrance to the result dashboard when fresh inference lands.
+    const results = document.querySelector(".editorial-dossier");
+    if (results) {
+        const observer = new MutationObserver(() => {
+            results.classList.remove("results-updated");
+            requestAnimationFrame(() => results.classList.add("results-updated"));
+        });
+        observer.observe(results, { childList: true, subtree: true, characterData: true });
+    }
+});
+
+
+/* Plain-language descriptions for the observation modes. */
+document.addEventListener("DOMContentLoaded", () => {
+    const help = document.getElementById("view-help");
+    const descriptions = {
+        slider: "<strong>Compare dates:</strong> drag the centre handle left or right to compare the earlier image (T1) with the later image (T2).",
+        quad: "<strong>All 4 views:</strong> inspect the earlier image, later image, predicted overlay and binary change mask side by side.",
+        heatmap: "<strong>Change intensity:</strong> warmer/brighter regions indicate areas where the model assigns a stronger change score. This is a model output, not a certainty map.",
+        mask: "<strong>Detected loss:</strong> this is the thresholded, binary prediction. Highlighted pixels are classified as change; dark pixels are classified as no change."
+    };
+    document.querySelectorAll(".mode-tab-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+            if (help) help.innerHTML = descriptions[button.dataset.mode] || descriptions.slider;
+        });
+    });
+});

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="mission-page">
 
     <!-- Minimalist Navigation Bar -->
     <header class="site-header">
@@ -28,6 +28,7 @@
 
 
         <div class="header-actions">
+            <span class="telemetry-chip" id="telemetry-chip"><span class="status-pulse"></span> CONNECTING TO ORBITAL FEED</span>
             <a href="/" class="nav-link active">Surveillance</a>
             <a href="/about" class="nav-link">Methodology</a>
             <button type="button" class="theme-toggle-btn" id="theme-toggle" title="Toggle Light / Dark Mode">
@@ -49,8 +50,71 @@
             </p>
         </section>
 
-        <!-- Horizontal Scenario Shelf -->
-        <section class="presets-container">
+
+        <!-- Exploded View: how the system turns two satellite dates into a change report -->
+        <section class="exploded-overview reveal-panel" aria-labelledby="exploded-title">
+            <div class="exploded-copy">
+                <span class="editorial-tag">HOW CANOPY WORKS</span>
+                <h2 id="exploded-title">One forest. <em>Five layers of analysis.</em></h2>
+                <p class="exploded-intro">The exploded view separates each stage so you can see exactly what goes into the analysis and what comes out. Read it from top to bottom.</p>
+                <div class="exploded-key">
+                    <span><i class="key-dot input-dot"></i> Satellite inputs</span>
+                    <span><i class="key-dot model-dot"></i> AI comparison</span>
+                    <span><i class="key-dot output-dot"></i> Detection results</span>
+                </div>
+            </div>
+            <div class="exploded-stack" aria-label="Exploded process diagram">
+                <div class="exploded-layer layer-one">
+                    <span class="layer-index">01</span>
+                    <span class="layer-symbol">T1</span>
+                    <div><strong>Earlier satellite image</strong><small>Baseline — what the forest looked like before</small></div>
+                    <span class="layer-kind">INPUT A</span>
+                </div>
+                <div class="exploded-connector"><span></span></div>
+                <div class="exploded-layer layer-two">
+                    <span class="layer-index">02</span>
+                    <span class="layer-symbol">T2</span>
+                    <div><strong>Later satellite image</strong><small>Surveillance — the same area at a later date</small></div>
+                    <span class="layer-kind">INPUT B</span>
+                </div>
+                <div class="exploded-connector"><span></span></div>
+                <div class="exploded-layer layer-three">
+                    <span class="layer-index">03</span>
+                    <span class="layer-symbol model-symbol">AI</span>
+                    <div><strong>Siamese U-Net compares both images</strong><small>Shared-weight encoders learn what changed between T1 and T2</small></div>
+                    <span class="layer-kind">MODEL</span>
+                </div>
+                <div class="exploded-connector"><span></span></div>
+                <div class="exploded-layer layer-four">
+                    <span class="layer-index">04</span>
+                    <span class="layer-symbol mask-symbol">▦</span>
+                    <div><strong>Change mask + visual overlay</strong><small>Pixels predicted as changed are highlighted for inspection</small></div>
+                    <span class="layer-kind">OUTPUT</span>
+                </div>
+                <div class="exploded-connector"><span></span></div>
+                <div class="exploded-layer layer-five">
+                    <span class="layer-index">05</span>
+                    <span class="layer-symbol report-symbol">↗</span>
+                    <div><strong>Area and impact estimates</strong><small>Estimated canopy loss, area and carbon-equivalent figures</small></div>
+                    <span class="layer-kind">REPORT</span>
+                </div>
+            </div>
+            <div class="exploded-footnote"><strong>Important:</strong> the model predicts image change; area and carbon values are derived estimates, not direct field measurements.</div>
+        </section>
+
+        <section class="quick-guide reveal-panel" aria-label="How to use the dashboard">
+            <div class="quick-guide-heading">
+                <span class="editorial-tag">QUICK START</span>
+                <h2>How to use this dashboard</h2>
+            </div>
+            <div class="quick-guide-steps">
+                <article><b>1</b><div><strong>Choose a scene</strong><p>Select one of the sample locations, or upload two images of the same place from different dates.</p></div></article>
+                <article><b>2</b><div><strong>Run the comparison</strong><p>Click <em>Analyze satellite feeds</em>. The model compares T1 (earlier) with T2 (later).</p></div></article>
+                <article><b>3</b><div><strong>Read the result</strong><p>Use the views to inspect predicted change, then read the estimates below. Lower the threshold to flag more pixels; raise it to be stricter.</p></div></article>
+            </div>
+        </section>
+\n        <!-- Horizontal Scenario Shelf -->
+        <section class="presets-container reveal-panel">
             <div class="presets-label-bar">
                 <span class="presets-title">Observation Scenarios</span>
                 <span class="presets-hint">Select a calibrated Amazon Basin sequence or ingest custom feeds below</span>
@@ -104,7 +168,7 @@
         </section>
 
         <!-- Central Observation Deck (Hero Canvas) -->
-        <section class="observation-deck">
+        <section class="observation-deck reveal-panel">
             
             <div class="deck-header-bar">
                 <div class="deck-breadcrumbs">
@@ -113,12 +177,13 @@
                 </div>
 
                 <div class="deck-mode-tabs">
-                    <button type="button" class="mode-tab-btn active" data-mode="slider" onclick="switchMode('slider')">Swipe Slider</button>
-                    <button type="button" class="mode-tab-btn" data-mode="quad" onclick="switchMode('quad')">Quad View</button>
-                    <button type="button" class="mode-tab-btn" data-mode="heatmap" onclick="switchMode('heatmap')">Density Map</button>
-                    <button type="button" class="mode-tab-btn" data-mode="mask" onclick="switchMode('mask')">Isolated Mask</button>
+                    <button type="button" class="mode-tab-btn active" data-mode="slider" onclick="switchMode('slider')">Compare dates</button>
+                    <button type="button" class="mode-tab-btn" data-mode="quad" onclick="switchMode('quad')">All 4 views</button>
+                    <button type="button" class="mode-tab-btn" data-mode="heatmap" onclick="switchMode('heatmap')">Change intensity</button>
+                    <button type="button" class="mode-tab-btn" data-mode="mask" onclick="switchMode('mask')">Detected loss</button>
                 </div>
             </div>
+            <p class="view-help" id="view-help"><strong>Compare dates:</strong> drag the centre handle left or right to compare the earlier image (T1) with the later image (T2).</p>
 
             <!-- Viewport Stage -->
             <div class="canvas-stage">
@@ -247,8 +312,14 @@
 
         </section>
 
+        <!-- Results guide -->
+        <div class="results-guide">
+            <span class="results-guide-icon">i</span>
+            <p><strong>How to read these numbers:</strong> Canopy disturbance is the share of image pixels classified as changed. Area is calculated from the configured pixel ground size. Carbon and vehicle equivalents are modelled estimates based on an assumed biomass density—not measured emissions.</p>
+        </div>
+
         <!-- Environmental Accounting Dossier (KPIs) -->
-        <section class="editorial-dossier">
+        <section class="editorial-dossier reveal-panel">
             
             <!-- Severity Notification Card -->
             <div class="alert-callout-card">
@@ -300,7 +371,7 @@
         </section>
 
         <!-- The Three Pillars of Engineering (Feature Exhibition) -->
-        <section class="exhibition-section">
+        <section class="exhibition-section reveal-panel">
             <div class="exhibition-header">
                 <span class="exhibition-tag">Remote Sensing Engineering</span>
                 <h2 class="exhibition-title">Designed for Satellite Ground Truth</h2>
